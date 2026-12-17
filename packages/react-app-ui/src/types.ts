@@ -5,11 +5,6 @@ export interface AppContext {
    * user's session; apps never handle credentials.
    */
   fetchVetroAPI: (path: string, options?: RequestInit) => Promise<Response>;
-  /**
-   * @deprecated The v2 API is not available to sandboxed apps, and this
-   * rejects there. Use `fetchVetroAPI` with the v3 equivalent.
-   */
-  fetchFibermapAPI: (path: string, options?: RequestInit) => Promise<Response>;
 }
 
 export interface User {

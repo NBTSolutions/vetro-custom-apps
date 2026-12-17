@@ -38,7 +38,7 @@ const response = await context.fetchVetroAPI("/v3/plans");
 const { plans } = await response.json();
 ```
 
-VETRO makes the call as the signed-in user, with that user's permissions. Only the v3 API is available. `context.fetchFibermapAPI` (v2) rejects in the sandbox, and routes for tokens, passwords, webhooks and app management are refused.
+VETRO makes the call as the signed-in user, with that user's permissions. Apps can reach only the v3 API, and routes for tokens, passwords, webhooks and app management are refused.
 
 ## App ID
 
