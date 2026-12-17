@@ -39,7 +39,7 @@ const initialData = Array.from({ length: 20 }, (_, index) => ({
   provisioned: false,
 }));
 
-const Dashboard = ({ context: { user, fetchFibermapAPI } }: AppProps) => {
+const Dashboard = ({ context: { user, fetchVetroAPI } }: AppProps) => {
   const [data, setData] = useState(initialData);
   const [totalPlans, setTotalPlans] = useState<number | null>(null);
   const [filteredData, setFilteredData] = useState(initialData);
@@ -55,9 +55,10 @@ const Dashboard = ({ context: { user, fetchFibermapAPI } }: AppProps) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetchFibermapAPI("/v2/plans");
+        const response = await fetchVetroAPI("/v3/plans");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
-        setTotalPlans(data.result.plans.length);
+        setTotalPlans(data.plans.length);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
