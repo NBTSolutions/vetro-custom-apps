@@ -29,6 +29,17 @@ npm start   # watch build + serve dist on http://localhost:8801
 npm run build
 ```
 
+## Calling VETRO APIs
+
+VETRO runs each custom app in a sandboxed frame. The app can't read VETRO's page, cookies or storage, and it never handles credentials. To call VETRO, use `context.fetchVetroAPI`, which takes a v3 path and the usual `fetch` options and resolves to a `Response`:
+
+```ts
+const response = await context.fetchVetroAPI("/v3/plans");
+const { plans } = await response.json();
+```
+
+VETRO makes the call as the signed-in user, with that user's permissions. Apps can reach only the v3 API, and routes for tokens, passwords, webhooks and app management are refused.
+
 ## App ID
 
 The app id is a unique identifier for the app. The app id is used to access the app in the VETRO platform. The app id needs to be added to `vite.config.ts` in order for the app to work correctly.
